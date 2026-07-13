@@ -1,0 +1,20 @@
+footer#footer {
+    background: rgb(29,118,29);
+
+}
+@media (max-width : 767px) {
+  .footerNav.gap-5 {
+    flex-direction : column;
+    gap : 10px !important;
+  }
+  .footer-copy {
+    text-align : center !important;
+  }
+  .footer-copy .justify-content-end {
+    justify-content : center !important;
+  }
+  .footer-copy span{
+    display : block;
+    margin-bottom : 10px;
+  }
+}

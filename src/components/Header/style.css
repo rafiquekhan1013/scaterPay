@@ -1,0 +1,162 @@
+/* Layout + spacing tokens */
+:root{
+  /* Widths */
+  --container-max: 1200px;     /* try 1140–1280px if your design prefers wider */
+  --content-max: 72ch;         /* readable line length for paragraphs */
+
+  /* Gutters */
+  --gutter-sm: 16px;
+  --gutter-md: 24px;
+  --gutter-lg: 32px;
+
+  /* Space scale (8pt-ish) */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+.headerSection{ padding-block: var(--space-4); }
+.headerSection .brand{ height: 36px; } /* adjust to your asset */
+@media (min-width:1024px){ .header{ padding-block: var(--space-3); } }x 
+
+ul.headerMenu {
+  list-style: none;
+  padding: 0;
+  display: block;
+  margin: 0;
+}
+
+ul.headerMenu li {
+  display: inline-block;
+  padding: 0 20px;
+  position: relative;
+}
+
+ul.headerMenu li:last-child {
+  padding-right: 0;
+}
+
+ul.headerMenu li a {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 100;
+  text-decoration: none;
+  transition: all 0.2s ease 0s;
+}
+
+ul.headerMenu li:after {
+  transition: all 0.2s ease 0s;
+  position: absolute;
+  width: 0;
+  margin: 0 auto;
+  left: 0px;
+  right: 0;
+  height: 2px;
+  background-color: #fff;
+  border-radius: 20px;
+  content: "";
+  bottom: -20px;
+}
+
+ul.headerMenu li:hover:after {
+  width: 100px;
+}
+
+/* Toggle Menu Styles */
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: -300px;
+  opacity: 0;
+  visibility: hidden;
+  width: 300px;
+  height: 100%;
+  background:  rgb(29,118,29); /* border gradient */
+  color: white;
+  transition: all 0.5s ease;
+  z-index: 1050;
+  padding: 80px 20px 20px 20px;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease 0s;
+}
+
+.mobileMenu.active {
+  right: 0;
+  opacity: 1;
+  visibility: visible;
+  display: block;
+  transition: all 0.2s ease 0s;
+}
+
+.mobileMenu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.mobileMenu ul li {
+  margin-bottom: 15px;
+}
+
+.mobileMenu ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  display: block;
+}
+
+.mobileMenu .closeBtn {
+    position: absolute;
+    top: 0;
+    right: 70px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 50px;
+    font-weight: 200;
+}
+div#mobileMenu a {
+    display: block;
+    margin-bottom: 9px;
+    color: #fff;
+}
+/* Hamburger Icon */
+.hamburger {
+  display: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+.desk-none {
+  display: none;
+}
+.boxMenu {
+  border: 1px solid #fff;
+  width: 47px;
+  height: 35px;
+  padding: 7px 10px 4px 10px;
+  border-radius: 4px;
+}
+
+.boxMenu span {
+  border-bottom: 2px solid #fff;
+  display: block;
+  margin-bottom: 6px;
+}
+@media (max-width: 990px) {
+  .mob-none {
+    display: none;
+  }
+  .desk-none {
+    display: flex;
+    justify-content: end;
+  }
+  .mobileMenu.open {
+    right: 0;
+    opacity: 1;
+    visibility: visible;
+  }
+}

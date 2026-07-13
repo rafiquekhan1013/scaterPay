@@ -1,0 +1,166 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* Layout + spacing tokens */
+:root {
+  /* Widths */
+  --container-max: 1200px; /* try 1140–1280px if your design prefers wider */
+  --content-max: 72ch; /* readable line length for paragraphs */
+
+  /* Gutters */
+  --gutter-sm: 16px;
+  --gutter-md: 24px;
+  --gutter-lg: 32px;
+
+  /* Space scale (8pt-ish) */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+body {
+  background: #228b22;
+  margin: 0;
+  padding: 0;
+  font-family: "Outfit", sans-serif;
+}
+.f-poppins {
+  font-family: "Poppins", sans-serif;
+}
+.f-green {
+  background: linear-gradient(90deg, #0dd5ac 0%, #09f4d6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* For Firefox */
+  color: transparent;
+}
+.btn-purple {
+  background: linear-gradient(90deg, #7a21d0 0%, #89159d 100%);
+}
+.border-gradient {
+  border: 1px solid transparent;
+  border-radius: 1px;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0px 0px 0px 1px transparent; /* fixes Chrome border issue */
+}
+.bg-transparent,
+.bg-transparent .accordion-button,
+.bg-transparent * {
+  background: transparent;
+}
+.accordion-item {
+  border: none;
+  border-bottom: 1px solid;
+  box-shadow: none;
+  padding-bottom: 30px;
+  padding-top: 10px;
+}
+.accordion-item .accordion-button {
+  border: none;
+}
+.accordion-item .accordion-button,
+.accordion-item .accordion-body {
+  padding-left: 0;
+}
+.accordion-item .accordion-body {
+  padding-right: 0;
+  padding-bottom: 7px;
+  padding-top: 12px;
+}
+.accordion-item .accordion-button {
+  border: none;
+  padding-bottom: 0;
+}
+.accordion-item * {
+  box-shadow: none !important;
+}
+.accordion-item:last-child {
+  border-bottom: 0px solid;
+}
+h2.f-20.accordion-header button {
+  font-size: 20px;
+}
+/* Hide default arrow */
+.accordion-button::after {
+  content: "+" !important;
+  font-size: 30px;
+  transform: none !important;
+  background-image: none !important;
+  font-weight: 100;
+}
+
+/* When accordion is open */
+.accordion-button:not(.collapsed)::after {
+  content: "−" !important;
+  font-size: 36px;
+  color: #000;
+}
+table.table.table-bordered.table-striped {
+}
+table.table.table-bordered.table-striped thead {
+  background: linear-gradient(
+    90deg,
+    rgba(9, 244, 214, 0.15) 0%,
+    rgba(13, 213, 172, 0.15) 0%,
+    rgba(155, 93, 217, 0.15) 100%
+  );
+}
+table.table.table-bordered.table-striped tbody {
+  background: linear-gradient(
+    90deg,
+    rgba(9, 244, 214, 0.15) 0%,
+    rgba(13, 213, 172, 0.15) 0%,
+    rgba(155, 93, 217, 0.15) 100%
+  );
+}
+
+table.table.table-bordered.table-striped th,
+table.table.table-bordered.table-striped td {
+  background: #fff;
+  color: #1e1e1e;
+  border: none;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: 500;
+  box-shadow: none;
+  border: 1px solid #e5e5e5;
+}
+table.table.table-bordered.table-striped th {
+  background: #ffae00;
+  border: 1px solid transparent;
+}
+
+table.table.table-bordered.table-striped tr {
+  border-bottom: 1px solid;
+  border-bottom: 1px solid transparent;
+  border-radius: 1px;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: none !important; /* fixes Chrome border issue */
+  background: #fff;
+}
+.table-bordered > :not(caption) > * {
+  border-width: 0;
+}
+
+/* Page container: apply to header content, hero inner, main sections */
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-sm);
+}
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--gutter-md);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--gutter-lg);
+  }
+}
